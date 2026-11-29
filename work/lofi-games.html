@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lofi Games — Winterplay</title>
+<meta name="description" content="Winterplay is the one-person studio of Archer. Logo and brand design, websites, landing pages, and NFT collection launches.">
+<meta property="og:title" content="Lofi Games — Winterplay">
+<meta property="og:description" content="Winterplay is the one-person studio of Archer. Logo and brand design, websites, landing pages, and NFT collection launches.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="http://127.0.0.1:8900/images/logo-winterplay.webp">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/webp" href="../images/favicon.webp">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html"><img src="../images/logo-winterplay.webp" alt="Winterplay logo">Winterplay</a>
+    <div class="nav-links">
+      <a href="../work.html">Work</a>
+      <a href="../services.html">Services</a>
+      <a href="../about.html">About</a>
+      <a class="btn small" href="../contact.html">Start a project</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-head"><div class="wrap">
+  <div class="crumb"><a href="../work.html">Work</a> / Lofi Games</div>
+  <h2>Lofi Games</h2>
+  <p class="sec-sub">Four tiny browser games with one yeti.</p>
+  <span class="result">Live · Free to play</span>
+</div></div>
+<section style="padding-top:30px"><div class="wrap">
+  <div class="case-hero"><img src="../images/work-lofi.webp" alt="Lofi Games artwork"></div>
+  <div class="two-col">
+    <div>
+      <h3 style="font-size:22px;color:var(--ink)">The project</h3>
+      <p style="margin-top:12px;color:var(--muted);font-size:19px">A free game hub: Lofi Dash, Frozen Crossing, Lofi Rush, and Lofi Climb. Ten levels each, XP, and accounts, all in the browser with no downloads.</p>
+      <h3 style="font-size:22px;color:var(--ink);margin-top:36px">The challenge</h3>
+      <p style="margin-top:12px;color:var(--muted);font-size:19px">Make four different games feel like one family, and keep them fast on any phone browser.</p>
+      <h3 style="font-size:22px;color:var(--ink);margin-top:36px">The outcome</h3>
+      <p style="margin-top:12px;color:var(--muted);font-size:19px">All four games live and free to play.</p>
+    </div>
+    <div class="sticky-col">
+      <div class="fact">
+        <h3>My role</h3>
+        <p>Game design, art, code, level design, and the hub site.</p>
+                <div style="margin-top:18px"><a class="btn" href="https://winterplay.online/lofigame" target="_blank" rel="noopener">Play the games →</a></div>
+              </div>
+      <div class="fact" style="margin-top:24px">
+        <h3>Want one like it?</h3>
+        <p>Tell me what you are making. The same hands that built this will build yours.</p>
+        <div style="margin-top:18px"><a class="btn" href="../contact.html">Start a project</a></div>
+      </div>
+    </div>
+  </div>
+  </div></section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Winterplay</span>
+    <a href="../work.html">Work</a>
+    <a href="../services.html">Services</a>
+    <a href="../about.html">About</a>
+    <a href="../contact.html">Contact</a>
+    <a href="https://x.com/0xArcherxyz" target="_blank" rel="noopener">X</a>
+    <a href="https://t.me/x0archerxyz" target="_blank" rel="noopener">Telegram</a>
+    <span class="sp">Built by Archer</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.reveal');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    items.forEach(function(el){ el.classList.add('prep'); io.observe(el); });
+  }
+  var nums = document.querySelectorAll('.num[data-count]');
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function runCount(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (reduce) { el.textContent = fmt(target); return; }
+    var start = null, dur = 1200;
+    function tick(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { runCount(e.target); io2.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    nums.forEach(function(el){ io2.observe(el); });
+  } else { nums.forEach(runCount); }
+})();
+</script>
+</body>
+</html>

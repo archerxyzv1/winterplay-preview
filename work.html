@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work — Winterplay</title>
+<meta name="description" content="Winterplay is the one-person studio of Archer. Logo and brand design, websites, landing pages, and NFT collection launches.">
+<meta property="og:title" content="Work — Winterplay">
+<meta property="og:description" content="Winterplay is the one-person studio of Archer. Logo and brand design, websites, landing pages, and NFT collection launches.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="http://127.0.0.1:8900/images/logo-winterplay.webp">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/webp" href="images/favicon.webp">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><img src="images/logo-winterplay.webp" alt="Winterplay logo">Winterplay</a>
+    <div class="nav-links">
+      <a href="work.html">Work</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a class="btn small" href="contact.html">Start a project</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-head"><div class="wrap">
+  <div class="kicker">Work</div>
+  <h2>Shipped, not promised.</h2>
+  <p class="sec-sub" style="margin-left:0">Live products, grouped by kind. Open them, use them, check for yourself.</p>
+</div></div>
+<section style="padding-top:0"><div class="wrap">
+    <div class="cat-row"><h3>NFT Collections</h3></div>
+  <div class="cat-grid">
+        <article class="card work-card reveal">
+      <div class="ph logo-box"><img src="images/work-muse-logo.webp" alt="Muse World artwork"></div>
+      <div class="cbody">
+        <h3>Muse World</h3>
+        <p>3,333 soft fluffy creatures, each one unique.</p>
+        <span class="result">Sold out on mint day · 3,333 of 3,333</span>
+        <div class="visit"><a href="work/muse-world.html">Read the case study →</a></div>
+      </div>
+    </article>
+        <article class="card work-card reveal">
+      <div class="ph logo-box"><img src="images/work-foxora-logo.webp" alt="Foxora artwork"></div>
+      <div class="cbody">
+        <h3>Foxora</h3>
+        <p>2,222 foxes. The first Winterplay collection.</p>
+        <span class="result">Sold out · 2,222 of 2,222</span>
+        <div class="visit"><a href="work/foxora.html">Read the case study →</a></div>
+      </div>
+    </article>
+      </div>
+    <div class="cat-row"><h3>Lofi</h3></div>
+  <div class="cat-grid">
+        <article class="card work-card reveal">
+      <div class="ph"><img src="images/work-lofi.webp" alt="Lofi Games artwork"></div>
+      <div class="cbody">
+        <h3>Lofi Games</h3>
+        <p>Four tiny browser games with one yeti.</p>
+        <span class="result">Live · Free to play</span>
+        <div class="visit"><a href="work/lofi-games.html">Read the case study →</a></div>
+      </div>
+    </article>
+        <article class="card work-card reveal">
+      <div class="ph"><img src="images/work-meme.webp" alt="Lofi Meme Studio artwork"></div>
+      <div class="cbody">
+        <h3>Lofi Meme Studio</h3>
+        <p>Make a meme. Mint it on Sui.</p>
+        <span class="result">Live on Sui testnet</span>
+        <div class="visit"><a href="work/lofi-meme-studio.html">Read the case study →</a></div>
+      </div>
+    </article>
+      </div>
+  </div></section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Winterplay</span>
+    <a href="work.html">Work</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://x.com/0xArcherxyz" target="_blank" rel="noopener">X</a>
+    <a href="https://t.me/x0archerxyz" target="_blank" rel="noopener">Telegram</a>
+    <span class="sp">Built by Archer</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.reveal');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    items.forEach(function(el){ el.classList.add('prep'); io.observe(el); });
+  }
+  var nums = document.querySelectorAll('.num[data-count]');
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function runCount(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (reduce) { el.textContent = fmt(target); return; }
+    var start = null, dur = 1200;
+    function tick(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { runCount(e.target); io2.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    nums.forEach(function(el){ io2.observe(el); });
+  } else { nums.forEach(runCount); }
+})();
+</script>
+</body>
+</html>

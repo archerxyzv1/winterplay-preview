@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — Winterplay</title>
+<meta name="description" content="Winterplay is the one-person studio of Archer. Logo and brand design, websites, landing pages, and NFT collection launches.">
+<meta property="og:title" content="Services — Winterplay">
+<meta property="og:description" content="Winterplay is the one-person studio of Archer. Logo and brand design, websites, landing pages, and NFT collection launches.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="http://127.0.0.1:8900/images/logo-winterplay.webp">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/webp" href="images/favicon.webp">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><img src="images/logo-winterplay.webp" alt="Winterplay logo">Winterplay</a>
+    <div class="nav-links">
+      <a href="work.html">Work</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a class="btn small" href="contact.html">Start a project</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-head"><div class="wrap">
+  <div class="kicker">Services</div>
+  <h2>Everything is designed and built<br>by the same person.</h2>
+  <p class="sec-sub">Pick one to see exactly what is included.</p>
+</div></div>
+<section style="padding-top:20px"><div class="wrap">
+  <div class="svc">
+        <div class="card reveal">
+      <h3>Logo and Brand Design</h3>
+      <p>Logos, visual identity, and art direction. Clean, simple work made to survive at any size, from a favicon to a billboard.</p>
+      <div class="visit"><a href="services/logo-brand-design.html">What is included →</a></div>
+    </div>
+        <div class="card reveal">
+      <h3>Social Media Post Design</h3>
+      <p>The daily visual work behind two sold-out launches: announcement posters, banners, milestone graphics, and full campaign sets for X, Telegram, and Discord, all in your brand style.</p>
+      <div class="visit"><a href="services/social-media-design.html">What is included →</a></div>
+    </div>
+        <div class="card reveal">
+      <h3>Sticker Pack Design</h3>
+      <p>Custom sticker packs for Telegram and chat apps, drawn around your character or mascot. Expressive, consistent, and made to be shared.</p>
+      <div class="visit"><a href="services/sticker-pack-design.html">What is included →</a></div>
+    </div>
+        <div class="card reveal">
+      <h3>Website Design and Development</h3>
+      <p>Fast, clean websites and web apps, including Laravel development. Nothing gets lost between the mockup and the product, because one pair of hands does both.</p>
+      <div class="visit"><a href="services/website-design-development.html">What is included →</a></div>
+    </div>
+        <div class="card reveal">
+      <h3>Landing Pages</h3>
+      <p>Waitlist pages, product launches, and campaign pages. The Muse World waitlist page handled thousands of signups with gated tasks and a live wallet checker.</p>
+      <div class="visit"><a href="services/landing-pages.html">What is included →</a></div>
+    </div>
+        <div class="card reveal">
+      <h3>NFT Collection Art and Launch</h3>
+      <p>Character design, trait systems, thousands of unique pieces, allowlists, mint pages, and launch support, from first sketch to sold out.</p>
+      <div class="visit"><a href="services/nft-collection-launch.html">What is included →</a></div>
+    </div>
+        <div class="card reveal">
+      <h3>Launch and Community Support</h3>
+      <p>Everything around the launch day itself: holder snapshots, allowlists, eligibility checkers, collab coordination, and launch posts. The same system that ran the Muse World and Foxora launches.</p>
+      <div class="visit"><a href="services/launch-community-support.html">What is included →</a></div>
+    </div>
+      </div>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Winterplay</span>
+    <a href="work.html">Work</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://x.com/0xArcherxyz" target="_blank" rel="noopener">X</a>
+    <a href="https://t.me/x0archerxyz" target="_blank" rel="noopener">Telegram</a>
+    <span class="sp">Built by Archer</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.reveal');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    items.forEach(function(el){ el.classList.add('prep'); io.observe(el); });
+  }
+  var nums = document.querySelectorAll('.num[data-count]');
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function runCount(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (reduce) { el.textContent = fmt(target); return; }
+    var start = null, dur = 1200;
+    function tick(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { runCount(e.target); io2.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    nums.forEach(function(el){ io2.observe(el); });
+  } else { nums.forEach(runCount); }
+})();
+</script>
+</body>
+</html>

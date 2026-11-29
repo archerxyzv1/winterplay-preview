@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NFT Collection Art and Launch — Winterplay</title>
+<meta name="description" content="Winterplay is the one-person studio of Archer. Logo and brand design, websites, landing pages, and NFT collection launches.">
+<meta property="og:title" content="NFT Collection Art and Launch — Winterplay">
+<meta property="og:description" content="Winterplay is the one-person studio of Archer. Logo and brand design, websites, landing pages, and NFT collection launches.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="http://127.0.0.1:8900/images/logo-winterplay.webp">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/webp" href="../images/favicon.webp">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="../index.html"><img src="../images/logo-winterplay.webp" alt="Winterplay logo">Winterplay</a>
+    <div class="nav-links">
+      <a href="../work.html">Work</a>
+      <a href="../services.html">Services</a>
+      <a href="../about.html">About</a>
+      <a class="btn small" href="../contact.html">Start a project</a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-head"><div class="wrap">
+  <div class="crumb"><a href="../services.html">Services</a> / NFT Collection Art and Launch</div>
+  <h2>NFT Collection Art and Launch</h2>
+  <p class="sec-sub">The full pipeline behind two sold-out collections.</p>
+</div></div>
+<section style="padding-top:10px"><div class="wrap">
+  <div class="two-col">
+    <div>
+      <p style="font-size:19px;color:var(--muted)">Character design, trait systems, thousands of unique pieces, allowlists, mint pages, and launch support, from first sketch to sold out.</p>
+      <h3 style="margin-top:36px;font-size:22px;color:var(--ink)">What is included</h3>
+      <ul class="list-clean">
+        <li>Character and trait design</li><li>Full collection generation with rarity balance</li><li>Allowlist and snapshot systems</li><li>Mint page, checker tools, and launch-day support</li>      </ul>
+      <h3 style="margin-top:36px;font-size:22px;color:var(--ink)">How it works</h3>
+      <ul class="list-clean">
+        <li>1. Listen — you explain the goal, I ask until the brief is sharp.</li>
+        <li>2. Design — you approve real designs before anything is built.</li>
+        <li>3. Build — built and tested, with progress you can check.</li>
+        <li>4. Launch — it goes live, and I stay around after.</li>
+      </ul>
+    </div>
+    <div class="sticky-col">
+      <div class="fact">
+        <h3>Start here</h3>
+        <p>Tell me what you are making and when you need it. You will get a straight answer, usually within a day.</p>
+        <div style="margin-top:18px"><a class="btn" href="../contact%3Fservice=nft-collection-launch.html">Request a quote</a></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Winterplay</span>
+    <a href="../work.html">Work</a>
+    <a href="../services.html">Services</a>
+    <a href="../about.html">About</a>
+    <a href="../contact.html">Contact</a>
+    <a href="https://x.com/0xArcherxyz" target="_blank" rel="noopener">X</a>
+    <a href="https://t.me/x0archerxyz" target="_blank" rel="noopener">Telegram</a>
+    <span class="sp">Built by Archer</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.reveal');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    items.forEach(function(el){ el.classList.add('prep'); io.observe(el); });
+  }
+  var nums = document.querySelectorAll('.num[data-count]');
+  function fmt(n){ return n.toLocaleString('en-US'); }
+  function runCount(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (reduce) { el.textContent = fmt(target); return; }
+    var start = null, dur = 1200;
+    function tick(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = fmt(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { runCount(e.target); io2.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    nums.forEach(function(el){ io2.observe(el); });
+  } else { nums.forEach(runCount); }
+})();
+</script>
+</body>
+</html>
