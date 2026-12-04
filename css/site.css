@@ -418,3 +418,7 @@ header.hero3{position:relative;padding:136px 0 84px;overflow:hidden;text-align:c
 /* --- v14: panel wears the Muse video's own background colour --- */
 .hero-panel{background:linear-gradient(180deg,#1779bd 0%,#1783c3 55%,#1d87c6 100%)}
 .hp-card.main{box-shadow:0 16px 36px rgba(0,50,95,.25)}
+
+/* --- v15: trust strip with real platform logos --- */
+.trust-row .tm{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.trust-row .tm-ic{width:18px;height:18px;flex:none;border-radius:4px}
